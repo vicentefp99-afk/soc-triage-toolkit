@@ -1,0 +1,30 @@
+title: Kerberoasting - Service Ticket Requested With RC4 Encryption
+id: ca011b33-9296-4d4b-a1d8-6d71038922d1
+status: experimental
+description: |
+  Detects Kerberos service tickets (event 4769) requested with RC4-HMAC encryption (0x17) for a user
+  service account. Modern domains issue AES tickets; an RC4 request for an SPN-bearing user account is the
+  classic sign of Kerberoasting (Rubeus, Impacket GetUserSPNs), where tickets are cracked offline.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_machine_accounts:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Legacy applications or appliances that only support RC4 (inventory them and exclude by ServiceName)
+level: high

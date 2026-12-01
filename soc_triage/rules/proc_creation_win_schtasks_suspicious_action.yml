@@ -1,0 +1,37 @@
+title: Scheduled Task Created With a Suspicious Action
+id: 9cf21ff5-dbee-4ee8-938e-b5b5da20803d
+status: experimental
+description: |
+  Detects schtasks.exe /create where the task action runs a script interpreter or a binary from a
+  user-writable folder, a frequent persistence pattern of commodity malware.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains: '/create'
+  selection_action:
+    CommandLine|contains:
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+      - '\Temp\'
+      - 'powershell'
+      - 'mshta'
+      - 'rundll32'
+      - 'wscript'
+      - 'cscript'
+  condition: all of selection_*
+falsepositives:
+  - Software updaters that install their own tasks from ProgramData
+level: medium

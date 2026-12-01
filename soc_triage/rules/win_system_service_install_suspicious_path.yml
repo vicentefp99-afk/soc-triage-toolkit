@@ -1,0 +1,36 @@
+title: Service Installed From a Suspicious Path
+id: 047c4409-d7e5-45e0-b360-c572163a744f
+status: experimental
+description: |
+  Detects event 7045 (a new service was installed) where the service binary lives in a user-writable
+  folder or the service runs a shell command. Used for persistence and for lateral movement (PsExec-like tools).
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+  - https://attack.mitre.org/techniques/T1569/002/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.persistence
+  - attack.t1543.003
+  - attack.execution
+  - attack.t1569.002
+logsource:
+  product: windows
+  service: system
+detection:
+  selection_event:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  selection_path:
+    ImagePath|contains:
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - 'powershell'
+      - 'cmd /c'
+      - 'cmd.exe /c'
+      - '%COMSPEC%'
+  condition: all of selection_*
+falsepositives:
+  - Software that installs a driver or service from a temporary folder during setup
+level: high

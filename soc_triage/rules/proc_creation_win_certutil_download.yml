@@ -1,0 +1,31 @@
+title: File Download With certutil.exe
+id: 6d75008d-ebb9-4944-a7dc-17a40da3a7ec
+status: experimental
+description: Detects certutil.exe used as a downloader (-urlcache or -verifyctl with an http(s) URL).
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img_path:
+    Image|endswith: '\certutil.exe'
+  selection_img_ofn:
+    OriginalFileName: 'CertUtil.exe'
+  selection_flag:
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+  condition: 1 of selection_img_* and selection_flag and selection_url
+falsepositives:
+  - Rare legitimate certificate revocation list checks run by administrators
+level: high

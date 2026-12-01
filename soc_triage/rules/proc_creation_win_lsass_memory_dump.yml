@@ -1,0 +1,33 @@
+title: LSASS Memory Dump via comsvcs.dll or ProcDump
+id: f285db4c-47a2-4a4b-ba65-3ca42da57d77
+status: experimental
+description: |
+  Detects the two most common living-off-the-land ways of dumping LSASS memory to steal credentials:
+  rundll32 calling the MiniDump export of comsvcs.dll, and ProcDump (or a renamed copy) run with -ma
+  against lsass.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_comsvcs_dll:
+    CommandLine|contains: 'comsvcs'
+  selection_comsvcs_export:
+    CommandLine|contains:
+      - 'MiniDump'
+      - '#24'
+      - '#+24'
+  selection_procdump:
+    CommandLine|contains|all:
+      - ' -ma '
+      - 'lsass'
+  condition: all of selection_comsvcs_* or selection_procdump
+falsepositives:
+  - Authorised troubleshooting of LSASS crashes by IT staff
+level: high

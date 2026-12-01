@@ -1,0 +1,39 @@
+title: Shadow Copies or Backup Catalog Deleted
+id: ab6d0818-134a-45f7-b203-538859a8f875
+status: experimental
+description: |
+  Detects deletion of Volume Shadow Copies or of the Windows backup catalog with vssadmin, wmic or
+  wbadmin. Ransomware does this right before encryption to prevent recovery.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vssadmin_img:
+    Image|endswith: '\vssadmin.exe'
+  selection_vssadmin_cli:
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  selection_wmic_img:
+    Image|endswith: '\wmic.exe'
+  selection_wmic_cli:
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  selection_wbadmin_img:
+    Image|endswith: '\wbadmin.exe'
+  selection_wbadmin_cli:
+    CommandLine|contains|all:
+      - 'delete'
+      - 'catalog'
+  condition: (all of selection_vssadmin_*) or (all of selection_wmic_*) or (all of selection_wbadmin_*)
+falsepositives:
+  - Backup administrators cleaning up old restore points (rare; verify with the change calendar)
+level: high

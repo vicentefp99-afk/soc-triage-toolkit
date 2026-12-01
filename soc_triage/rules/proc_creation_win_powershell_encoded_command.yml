@@ -1,0 +1,41 @@
+title: PowerShell Launched With an Encoded Command
+id: f5af44c0-394b-46b0-ab62-275a58bd39ce
+status: experimental
+description: |
+  Detects powershell.exe or pwsh.exe started with the -EncodedCommand parameter (or one of its
+  abbreviations). Attackers use Base64-encoded commands to hide the real payload from command-line
+  logging and from analysts reviewing alerts.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1027/
+author: Vicente Fernández Pérez
+date: 2026-12-01
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img_path:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_img_ofn:
+    OriginalFileName:
+      - 'PowerShell.EXE'
+      - 'pwsh.dll'
+  selection_cli:
+    CommandLine|contains:
+      - ' -e '
+      - ' -en '
+      - ' -enc '
+      - ' -enco'
+      - ' -ec '
+      - ' -EncodedCommand '
+  condition: 1 of selection_img_* and selection_cli
+falsepositives:
+  - Administration and deployment tools (SCCM, Intune scripts) that legitimately pass encoded commands
+level: medium
