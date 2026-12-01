@@ -1,0 +1,12 @@
+Nov 30 03:12:01 web01 sshd[2101]: Invalid user admin from 198.51.100.66 port 51122
+Nov 30 03:12:01 web01 sshd[2101]: Failed password for invalid user admin from 198.51.100.66 port 51122 ssh2
+Nov 30 03:12:04 web01 sshd[2103]: Failed password for root from 198.51.100.66 port 51130 ssh2
+Nov 30 03:12:07 web01 sshd[2105]: Failed password for root from 198.51.100.66 port 51138 ssh2
+Nov 30 03:12:10 web01 sshd[2107]: Failed password for invalid user oracle from 198.51.100.66 port 51146 ssh2
+Nov 30 03:12:13 web01 sshd[2109]: Failed password for invalid user test from 198.51.100.66 port 51154 ssh2
+Nov 30 03:12:16 web01 sshd[2111]: Failed password for root from 198.51.100.66 port 51160 ssh2
+Nov 30 08:30:12 web01 sshd[3301]: Accepted publickey for deploy from 192.0.2.10 port 40022 ssh2
+Nov 30 09:01:44 web01 sshd[3410]: Failed password for ana from 203.0.113.45 port 60100 ssh2
+Nov 30 09:01:51 web01 sshd[3412]: Failed password for ana from 203.0.113.45 port 60104 ssh2
+Nov 30 09:02:03 web01 sshd[3415]: Accepted password for ana from 203.0.113.45 port 60110 ssh2
+Nov 30 09:02:05 web01 sshd[3415]: pam_unix(sshd:session): session opened for user ana by (uid=0)

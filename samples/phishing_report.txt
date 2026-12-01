@@ -1,0 +1,11 @@
+Incident INC-2026-1182 – credential phishing campaign (TLP:CLEAR, synthetic example)
+
+Users received an email from billing[@]paypa1-secure[.]com with the subject "Factura pendiente".
+The link pointed to hxxps://paypa1-secure[.]com/login/verify.php?id=8812 and, after the
+form was submitted, the browser downloaded factura_0412.zip from hxxp://198.51.100[.]23/f/factura_0412.zip.
+
+The archive contained invoice.js (SHA256 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8,
+MD5 098f6bcd4621d373cade4e832627b4f6). On execution it reached the C2 at update-cdn[.]top over 443
+and beaconed to 203.0.113[.]77. Internal host 10.20.4.15 was the first victim.
+
+The dropper uses New-Object Net.WebClient and exploits CVE-2023-36884 in some variants.

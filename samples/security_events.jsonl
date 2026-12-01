@@ -1,0 +1,8 @@
+{"TimeCreated": "2026-11-30T09:02:10Z", "EventID": 4624, "Computer": "FS01", "EventData": {"TargetUserName": "ana", "LogonType": 10, "IpAddress": "203.0.113.45"}}
+{"TimeCreated": "2026-11-30T09:03:31Z", "EventID": 4688, "Computer": "FS01", "EventData": {"NewProcessName": "C:\\Windows\\System32\\net.exe", "ParentProcessName": "C:\\Windows\\System32\\cmd.exe"}}
+{"TimeCreated": "2026-11-30T09:04:02Z", "EventID": 4720, "Computer": "FS01", "EventData": {"TargetUserName": "svc_backup2", "SubjectUserName": "ana"}}
+{"TimeCreated": "2026-11-30T09:04:09Z", "EventID": 4732, "Computer": "FS01", "EventData": {"MemberName": "svc_backup2", "TargetUserName": "Administrators"}}
+{"TimeCreated": "2026-11-30T09:06:40Z", "EventID": 7045, "Computer": "FS01", "EventData": {"ServiceName": "WinUpdSvc", "ImagePath": "C:\\Users\\Public\\wus.exe"}}
+{"TimeCreated": "2026-11-30T09:10:55Z", "EventID": 1102, "Computer": "FS01", "EventData": {"SubjectUserName": "svc_backup2"}}
+{"TimeCreated": "2026-11-30T08:59:59Z", "EventID": 4624, "Computer": "FS01", "EventData": {"TargetUserName": "backup", "LogonType": 5, "IpAddress": "-"}}
+{"TimeCreated": "2026-11-30T09:05:00Z", "EventID": 5156, "Computer": "FS01", "EventData": {}}
