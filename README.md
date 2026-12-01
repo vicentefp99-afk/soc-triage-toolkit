@@ -116,3 +116,6 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; StartTime=(Get-Date).AddDays
 
 Vicente Fernández Pérez — CompTIA Security+ · Diploma de Experto en Ingeniería Inversa e
 Inteligencia Malware (Universidad de Málaga).
+
+Personal project, built on my own during 2026 alongside my training and published here in
+December 2026 together with the rest of my portfolio.
