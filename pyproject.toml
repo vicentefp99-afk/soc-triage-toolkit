@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soc-triage-toolkit"
+version = "0.2.0"
+description = "Sigma hunting over endpoint logs, IoC extraction, SSH brute-force detection and Windows timelines"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Vicente Fernández Pérez"}]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+soc-triage = "soc_triage.cli:main"
+
+[tool.setuptools]
+packages = ["soc_triage"]
+
+[tool.setuptools.package-data]
+soc_triage = ["rules/*.yml"]
